@@ -1,0 +1,9 @@
+target/
+uploads/
+.env
+*.log
+.idea/
+*.iml
+.vscode/
+node_modules/
+src/main/frontend/generated/

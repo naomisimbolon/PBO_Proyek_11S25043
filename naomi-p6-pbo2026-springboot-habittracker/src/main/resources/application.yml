@@ -1,0 +1,34 @@
+server:
+  port: ${APP_PORT:8080}
+
+spring:
+  application:
+    name: naomi-p6-pbo2026-springboot-habittracker
+  servlet:
+    multipart:
+      enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/habittracker_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+
+vaadin:
+  allowed-packages:
+    - com.vaadin
+    - org.vaadin
+    - org.delcom.naomispringboothabittracker
+
+app:
+  upload-dir: ${UPLOAD_DIR:uploads}
+  root:
+    username: ${ROOT_USERNAME:admin}
+    password: ${ROOT_PASSWORD:admin123}
+    name: ${ROOT_NAME:Administrator}
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
