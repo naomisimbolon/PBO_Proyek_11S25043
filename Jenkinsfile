@@ -40,7 +40,7 @@ pipeline {
         stage('Build & Test') {
             agent {
                 docker {
-                    image 'eclipse-temurin:25-jdk'
+                    image 'maven:3.9-eclipse-temurin-25'
                     reuseNode true
                     args '-u root -v /var/jenkins_home/.m2:/var/jenkins_home/.m2'
                 }
@@ -52,8 +52,8 @@ pipeline {
 
                     echo "=== Java Runtime ==="
                     java -version
+                    mvn -version
 
-                    chmod +x mvnw
                     mkdir -p "$MAVEN_LOCAL_REPO"
 
                     if [ ! -f .env ]; then
@@ -64,7 +64,7 @@ pipeline {
                     # verify = test + jacoco:check (instruction/branch/line/method/class = 100%)
                     # -Pproduction = Vaadin frontend production build saat package
                     # cache Maven persisten agar tidak download ulang (hindari 429 Maven Central)
-                    ./mvnw -B clean verify -Pproduction \
+                    mvn -B clean verify -Pproduction \
                         -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
 
                     echo "=== Build & Tests Passed ==="
@@ -233,8 +233,8 @@ pipeline {
 
                     rm -f latest-app.zip app.jar
 
-                    # Ambil fat JAR Spring Boot (abaikan *.jar.original)
-                    JAR="$(ls -1 target/*-SNAPSHOT.jar 2>/dev/null | grep -v '\\.original$' | head -n 1 || true)"
+                    # Ambil fat JAR Spring Boot, apa pun versi proyek (abaikan *.jar.original)
+                    JAR="$(find target -maxdepth 1 -type f -name '*.jar' ! -name '*.original' | sort | head -n 1)"
                     if [ -z "$JAR" ] || [ ! -f "$JAR" ]; then
                         echo "ERROR: Spring Boot JAR tidak ditemukan di target/"
                         ls -la target || true
