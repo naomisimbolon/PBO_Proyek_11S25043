@@ -1,7 +1,9 @@
 target/
 uploads/
 .env
-.idea/
-.vscode/
 *.log
-.DS_Store
+.idea/
+*.iml
+.vscode/
+node_modules/
+src/main/frontend/generated/

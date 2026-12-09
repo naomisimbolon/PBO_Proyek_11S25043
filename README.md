@@ -1,5 +1,18 @@
-# PBO_Proyek_11S25043
+# naomi-p6-pbo2026-springboot-habittracker
 
-Proyek PBO: **Naomi Habit Tracker** (Spring Boot + Vaadin + JDBC PostgreSQL, Clean Architecture).
+Aplikasi web **Habit Tracker** berbasis **Spring Boot 4.1.2**, **Maven**, **Vaadin 25.3.4**, **Java 25**, dan **JDBC PostgreSQL** dengan arsitektur **Clean Architecture** (`domain`, `usecase`, `adapter`, `framework`) serta composition root di `AppConfig`.
 
-Kode ada di folder `naomi-p6-pbo2026-springboot-habittracker/`. Cara menjalankan: lihat `README.md` dan `PANDUAN_PRAKTIKUM.md` di folder tersebut.
+## Menjalankan Secara Lokal
+
+1. Salin `.env.example` menjadi `.env` dan sesuaikan variabel PostgreSQL, `ROOT_*`, dan `OPENAI_*`.
+2. Jalankan pengujian unit (`InMemory`) dan integrasi JDBC (`H2`):
+   ```bash
+   mvn test
+   ```
+3. Jalankan aplikasi:
+   ```bash
+   mvn spring-boot:run
+   ```
+4. Buka `http://localhost:8080` di browser.
+
+Lihat `PANDUAN_PRAKTIKUM.md` untuk panduan bertahap 6 tahap dan checklist verifikasi lengkap.
