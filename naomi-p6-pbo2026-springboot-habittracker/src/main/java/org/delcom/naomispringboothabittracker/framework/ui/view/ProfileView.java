@@ -39,16 +39,20 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         this.sessionManager = sessionManager;
         this.profileUseCase = profileUseCase;
 
+        addClassName("panel");
+        roleLabel.addClassNames("chip", "chip-cat");
         setMaxWidth("680px");
         setMargin(true);
         setSpacing(true);
 
         H2 heading = new H2("Profil Pengguna");
         heading.getStyle().set("margin", "0");
+        heading.addClassName("page-title");
 
         avatarPreview.setWidth("88px");
         avatarPreview.setHeight("88px");
         avatarPreview.getStyle().set("border-radius", "50%").set("object-fit", "cover").set("cursor", "zoom-in");
+        avatarPreview.addClassName("avatar-ring");
         avatarPreview.setVisible(false);
         avatarPreview.addClickListener(e -> {
             if (avatarPreview.getSrc() != null && !avatarPreview.getSrc().isBlank()) {

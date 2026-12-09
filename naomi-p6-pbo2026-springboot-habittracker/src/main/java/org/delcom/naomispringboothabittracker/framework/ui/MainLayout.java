@@ -22,17 +22,18 @@ public class MainLayout extends AppLayout {
         AuthSession session = sessionManager.getCurrentSession().orElse(null);
 
         DrawerToggle toggle = new DrawerToggle();
-        H1 brand = new H1("Naomi Habit Tracker");
-        brand.getStyle().set("font-size", "1.125rem").set("margin", "0").set("font-weight", "700");
+        H1 brand = new H1("🌿 Naomi Habit Tracker");
+        brand.addClassName("app-brand");
 
         Span userLabel = new Span(session != null ? session.name() + " · " + session.role().name() : "");
-        userLabel.getStyle().set("font-size", "0.875rem").set("color", "var(--lumo-secondary-text-color)");
+        userLabel.addClassName("user-chip");
 
         Button logoutBtn = new Button("Keluar", e -> {
             sessionManager.logout();
             getUI().ifPresent(ui -> ui.navigate(LoginView.class));
         });
 
+        logoutBtn.addClassName("logout-btn");
         HorizontalLayout rightActions = new HorizontalLayout(userLabel, logoutBtn);
         rightActions.setAlignItems(FlexComponent.Alignment.CENTER);
 
@@ -47,12 +48,18 @@ public class MainLayout extends AppLayout {
         navDrawer.setPadding(true);
         navDrawer.setSpacing(true);
 
-        navDrawer.add(new RouterLink("Dasbor Habit", HabitDashboardView.class));
-        navDrawer.add(new RouterLink("Profil Saya", ProfileView.class));
+        navDrawer.add(navLink("🏠 Dasbor Habit", HabitDashboardView.class));
+        navDrawer.add(navLink("👤 Profil Saya", ProfileView.class));
         if (session != null && session.isAdmin()) {
-            navDrawer.add(new RouterLink("Panel Admin (Users)", AdminUsersView.class));
+            navDrawer.add(navLink("🛡️ Panel Admin (Users)", AdminUsersView.class));
         }
 
         addToDrawer(navDrawer);
+    }
+
+    private static RouterLink navLink(String text, Class<? extends com.vaadin.flow.component.Component> target) {
+        RouterLink link = new RouterLink(text, target);
+        link.addClassName("nav-link");
+        return link;
     }
 }

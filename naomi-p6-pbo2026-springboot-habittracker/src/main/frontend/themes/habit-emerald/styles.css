@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html {
+  --lumo-primary-color: #10b981;
+  --lumo-primary-color-50pct: rgba(16, 185, 129, 0.5);
+  --lumo-primary-color-10pct: rgba(16, 185, 129, 0.1);
+  --lumo-primary-text-color: #059669;
+  --lumo-body-text-color: #1e293b;
+  --lumo-secondary-text-color: #64748b;
+  --lumo-font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lumo-border-radius-m: 0.75rem;
+  --lumo-border-radius-l: 1.25rem;
+  --hb-grad: linear-gradient(135deg, #10b981 0%, #14b8a6 55%, #38bdf8 100%);
+  --hb-glass: rgba(255, 255, 255, 0.72);
+  --hb-line: rgba(16, 185, 129, 0.16);
+  --hb-shadow: 0 12px 32px -14px rgba(13, 148, 136, 0.32);
+}
+
+body {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 52%, #f5f3ff 100%) fixed;
+  min-height: 100vh;
+}
+
+/* ---------- Layout ---------- */
+vaadin-app-layout, vaadin-app-layout::part(content) { background: transparent; }
+vaadin-app-layout::part(navbar) {
+  background: var(--hb-glass);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hb-line);
+  box-shadow: 0 6px 24px -18px rgba(15, 118, 110, 0.5);
+}
+vaadin-app-layout::part(drawer) {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  border-inline-end: 1px solid var(--hb-line);
+}
+
+.app-brand {
+  margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
+  background: var(--hb-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.user-chip {
+  font-size: 0.8rem; font-weight: 600; color: #047857;
+  background: #d1fae5; padding: 6px 12px; border-radius: 999px;
+}
+.logout-btn { border-radius: 999px; }
+
+.nav-link {
+  display: block; padding: 10px 16px; border-radius: 12px;
+  font-weight: 600; color: #475569; text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.nav-link:hover { background: rgba(16, 185, 129, 0.1); color: #047857; transform: translateX(3px); }
+.nav-link[highlight] { background: var(--hb-grad); color: #fff; box-shadow: var(--hb-shadow); }
+
+/* ---------- Typography ---------- */
+.page-title {
+  font-weight: 800; letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #065f46, #0d9488 60%, #0284c7);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stats-caption { color: var(--lumo-secondary-text-color); font-size: 0.9rem; }
+.tabular-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Cards ---------- */
+.habit-card, .panel {
+  background: var(--hb-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--hb-shadow);
+  animation: hb-rise 420ms ease both;
+}
+.habit-card { transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+.habit-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 18px 38px -16px rgba(13, 148, 136, 0.45);
+}
+
+.habit-title { font-weight: 700; font-size: 1.05rem; color: #0f172a; }
+.habit-meta  { font-size: 0.82rem; color: var(--lumo-secondary-text-color); }
+.habit-desc  { font-size: 0.875rem; color: #64748b; }
+.empty-state {
+  text-align: center; padding: 36px 16px; color: #64748b;
+  border: 2px dashed rgba(16, 185, 129, 0.3); border-radius: 20px; background: rgba(255, 255, 255, 0.5);
+}
+
+.habit-cover-thumb {
+  width: 84px; height: 62px; object-fit: cover; border-radius: 14px; cursor: zoom-in;
+  border: 2px solid #fff; box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.45);
+  transition: transform 200ms ease;
+}
+.habit-cover-thumb:hover { transform: scale(1.06) rotate(-1deg); }
+.avatar-ring { border: 3px solid #fff; box-shadow: 0 0 0 3px #6ee7b7, var(--hb-shadow); }
+
+/* ---------- Stat tiles ---------- */
+.stat-tile {
+  flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-radius: 18px;
+  background: var(--hb-glass); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: var(--hb-shadow);
+}
+.stat-tile:nth-child(1) { border-top: 4px solid #34d399; }
+.stat-tile:nth-child(2) { border-top: 4px solid #38bdf8; }
+.stat-tile:nth-child(3) { border-top: 4px solid #a78bfa; }
+.stat-value { font-size: 1.7rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 0.8rem; font-weight: 600; color: #64748b; }
+
+/* ---------- Chips & progress ---------- */
+.chip-row { gap: 6px; margin: 6px 0 2px; }
+.chip { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.chip-cat  { background: #d1fae5; color: #047857; }
+.chip-freq { background: #e0f2fe; color: #0369a1; }
+.chip-done { background: #ede9fe; color: #6d28d9; }
+
+.progress-track { width: 100%; height: 8px; margin: 8px 0 4px; border-radius: 999px; background: #dff5ec; overflow: hidden; }
+.progress-fill  { height: 100%; border-radius: 999px; background: var(--hb-grad); transition: width 500ms ease; }
+
+/* ---------- Controls ---------- */
+vaadin-button { border-radius: 12px; font-weight: 600; transition: transform 150ms ease, box-shadow 150ms ease; }
+vaadin-button:hover { transform: translateY(-1px); }
+vaadin-button[theme~="primary"] {
+  background: var(--hb-grad); color: #fff; box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.7);
+}
+.ai-btn { background: linear-gradient(135deg, #ede9fe, #e0f2fe); color: #5b21b6; }
+
+vaadin-text-field, vaadin-password-field, vaadin-text-area, vaadin-combo-box, vaadin-integer-field {
+  --lumo-contrast-10pct: rgba(16, 185, 129, 0.08);
+}
+vaadin-grid {
+  border: 1px solid var(--hb-line); border-radius: 18px; overflow: hidden;
+  background: var(--hb-glass); box-shadow: var(--hb-shadow);
+}
+vaadin-dialog-overlay::part(overlay) {
+  border-radius: 24px; box-shadow: 0 30px 70px -20px rgba(15, 118, 110, 0.45);
+}
+
+/* ---------- Login / Register ---------- */
+.auth-page { background: radial-gradient(circle at 15% 20%, #a7f3d0 0, transparent 45%), radial-gradient(circle at 85% 80%, #bae6fd 0, transparent 45%), radial-gradient(circle at 80% 10%, #ddd6fe 0, transparent 40%); }
+.auth-card { padding: 32px; border-radius: 28px; box-shadow: 0 30px 60px -24px rgba(13, 148, 136, 0.4); }
+.brand-mark { font-weight: 800; font-size: 0.95rem; color: #047857; }
+
+@keyframes hb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

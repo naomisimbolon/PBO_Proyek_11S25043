@@ -21,17 +21,19 @@ public class RegisterView extends VerticalLayout {
 
     public RegisterView(AuthUseCase authUseCase, SessionManager sessionManager) {
         setSizeFull();
+        addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
 
         VerticalLayout card = new VerticalLayout();
         card.setWidth("min(420px, 92vw)");
-        card.addClassName("habit-card");
+        card.addClassNames("habit-card", "auth-card");
         card.setPadding(true);
         card.setSpacing(true);
 
         H2 heading = new H2("Buat Akun Baru");
         heading.getStyle().set("margin", "0");
+        heading.addClassName("page-title");
         Paragraph desc = new Paragraph("Daftarkan username dan kata sandi pribadi Anda.");
         desc.getStyle().set("margin", "0").set("color", "var(--lumo-secondary-text-color)");
 
@@ -61,7 +63,9 @@ public class RegisterView extends VerticalLayout {
 
         RouterLink loginLink = new RouterLink("Sudah memiliki akun? Masuk", LoginView.class);
 
-        card.add(heading, desc, nameField, usernameField, passwordField, registerBtn, loginLink);
+        com.vaadin.flow.component.html.Span brandMark = new com.vaadin.flow.component.html.Span("🌿 Naomi Habit Tracker");
+        brandMark.addClassName("brand-mark");
+        card.add(brandMark, heading, desc, nameField, usernameField, passwordField, registerBtn, loginLink);
         add(card);
     }
 }

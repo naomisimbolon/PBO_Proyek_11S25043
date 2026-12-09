@@ -1,6 +1,0 @@
-{
-  "name": "Naomi Habit Tracker",
-  "description": "Aplikasi web Habit Tracker Clean Architecture dengan pelacakan target harian/mingguan, streak, AI generator, panel admin, dan unduhan proyek Spring Boot 4.1.2 + Vaadin 25.3.4.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

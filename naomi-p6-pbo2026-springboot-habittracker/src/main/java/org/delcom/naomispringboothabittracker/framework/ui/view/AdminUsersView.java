@@ -40,12 +40,14 @@ public class AdminUsersView extends VerticalLayout implements BeforeEnterObserve
         this.userProfileUseCase = userProfileUseCase;
         this.habitUseCase = habitUseCase;
 
+        addClassName("panel");
         setMaxWidth("1080px");
         setMargin(true);
         setSpacing(true);
 
         H2 heading = new H2("Panel Admin — Inspeksi Pengguna");
         heading.getStyle().set("margin", "0");
+        heading.addClassName("page-title");
         Paragraph note = new Paragraph("Admin dapat memantau data pengguna dan habit milik pengguna lain secara read-only.");
         note.getStyle().set("margin", "0").set("color", "var(--lumo-secondary-text-color)");
 

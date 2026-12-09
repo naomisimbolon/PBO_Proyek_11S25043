@@ -43,6 +43,7 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
     private final TextField searchField = new TextField("Cari Habit");
     private final VerticalLayout listContainer = new VerticalLayout();
     private final Span summaryStats = new Span();
+    private final HorizontalLayout statTiles = new HorizontalLayout();
 
     public HabitDashboardView(
             SessionManager sessionManager,
@@ -61,19 +62,21 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
 
         H2 heading = new H2("Dasbor Habit Saya");
         heading.getStyle().set("margin", "0");
+        heading.addClassName("page-title");
 
         summaryStats.addClassName("tabular-num");
-        summaryStats.getStyle().set("color", "var(--lumo-secondary-text-color)").set("font-size", "0.9rem");
+        summaryStats.addClassName("stats-caption");
 
         Button addHabitBtn = new Button("+ Tambah Habit", e -> openHabitEditor(null));
         addHabitBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
-        Button aiBtn = new Button("Generate AI", e -> {
+        Button aiBtn = new Button("✨ Generate AI", e -> {
             AuthSession session = sessionManager.getCurrentSession().orElse(null);
             if (session == null) return;
             new AiHabitPreviewDialog(session.userId(), aiUseCase, this::refreshList).open();
         });
 
+        aiBtn.addClassName("ai-btn");
         HorizontalLayout headerActions = new HorizontalLayout(aiBtn, addHabitBtn);
         HorizontalLayout headerRow = new HorizontalLayout(new VerticalLayout(heading, summaryStats), headerActions);
         headerRow.setWidthFull();
@@ -104,7 +107,9 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
         listContainer.setSpacing(true);
         listContainer.setWidthFull();
 
-        add(headerRow, filterBar, listContainer);
+        statTiles.setWidthFull();
+        statTiles.setSpacing(true);
+        add(headerRow, statTiles, filterBar, listContainer);
     }
 
     @Override
@@ -134,11 +139,17 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
                 "%d habit ditampilkan · %d selesai hari ini · Streak tertinggi %d",
                 items.size(), doneTodayCount, topStreak
         ));
+        statTiles.removeAll();
+        statTiles.add(
+                statTile(String.valueOf(items.size()), "Habit ditampilkan"),
+                statTile(doneTodayCount + "/" + items.size(), "Selesai hari ini"),
+                statTile("🔥 " + topStreak, "Streak tertinggi")
+        );
 
         listContainer.removeAll();
         if (items.isEmpty()) {
             Paragraph empty = new Paragraph("Belum ada habit yang cocok. Tambahkan habit baru atau gunakan Generate AI.");
-            empty.getStyle().set("color", "var(--lumo-secondary-text-color)");
+            empty.addClassName("empty-state");
             listContainer.add(empty);
             return;
         }
@@ -167,28 +178,43 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
         }
 
         Span titleSpan = new Span(habit.title());
-        titleSpan.getStyle().set("font-weight", "600").set("font-size", "1rem");
+        titleSpan.addClassName("habit-title");
 
         String periodUnit = habit.frequency() == HabitFrequency.DAILY ? "hari ini" : "minggu ini";
-        Span metaSpan = new Span(String.format(
-                "%s · %s · Progres: %d/%d %s · Streak: %d (Terbaik: %d)",
-                habit.category(),
-                habit.frequency().getLabel(),
-                item.periodCount(),
-                habit.targetCount(),
-                periodUnit,
-                item.currentStreak(),
-                item.bestStreak()
-        ));
-        metaSpan.addClassName("tabular-num");
-        metaSpan.getStyle().set("font-size", "0.85rem").set("color", "var(--lumo-secondary-text-color)");
+        Span catChip = new Span(habit.category());
+        catChip.addClassNames("chip", "chip-cat");
+        Span freqChip = new Span(habit.frequency().getLabel());
+        freqChip.addClassNames("chip", "chip-freq");
+        HorizontalLayout chipRow = new HorizontalLayout(catChip, freqChip);
+        chipRow.setPadding(false);
+        chipRow.setSpacing(false);
+        chipRow.addClassName("chip-row");
+        if (item.completedToday()) {
+            Span doneChip = new Span("✓ Selesai");
+            doneChip.addClassNames("chip", "chip-done");
+            chipRow.add(doneChip);
+        }
 
-        VerticalLayout textCol = new VerticalLayout(titleSpan, metaSpan);
+        double pct = habit.targetCount() <= 0 ? 0 : Math.min(100.0, item.periodCount() * 100.0 / habit.targetCount());
+        Div track = new Div();
+        track.addClassName("progress-track");
+        Div fill = new Div();
+        fill.addClassName("progress-fill");
+        fill.getStyle().set("width", String.format(java.util.Locale.ROOT, "%.0f%%", pct));
+        track.add(fill);
+
+        Span metaSpan = new Span(String.format(
+                "Progres %d/%d %s · Streak %d (terbaik %d)",
+                item.periodCount(), habit.targetCount(), periodUnit, item.currentStreak(), item.bestStreak()
+        ));
+        metaSpan.addClassNames("tabular-num", "habit-meta");
+
+        VerticalLayout textCol = new VerticalLayout(titleSpan, chipRow, track, metaSpan);
         textCol.setPadding(false);
         textCol.setSpacing(false);
         if (habit.description() != null && !habit.description().isBlank()) {
             Span descSpan = new Span(habit.description());
-            descSpan.getStyle().set("font-size", "0.875rem").set("color", "var(--lumo-secondary-text-color)");
+            descSpan.addClassName("habit-desc");
             textCol.add(descSpan);
         }
 
@@ -205,13 +231,15 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
             refreshList();
         });
 
+        undoBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         Button editBtn = new Button("Edit", e -> openHabitEditor(habit));
+        editBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         Button deleteBtn = new Button("Hapus", e -> {
             habitUseCase.deleteHabit(session.userId(), habit.id());
             Notification.show("Habit dihapus", 2500, Notification.Position.TOP_END);
             refreshList();
         });
-        deleteBtn.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        deleteBtn.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY);
 
         HorizontalLayout actions = new HorizontalLayout(logBtn, undoBtn, editBtn, deleteBtn);
         actions.setAlignItems(FlexComponent.Alignment.CENTER);
@@ -219,6 +247,17 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
         card.add(left, actions);
         card.expand(left);
         return card;
+    }
+
+    private Div statTile(String value, String label) {
+        Div tile = new Div();
+        tile.addClassName("stat-tile");
+        Span v = new Span(value);
+        v.addClassName("stat-value");
+        Span l = new Span(label);
+        l.addClassName("stat-label");
+        tile.add(v, l);
+        return tile;
     }
 
     private void openHabitEditor(Habit existing) {
