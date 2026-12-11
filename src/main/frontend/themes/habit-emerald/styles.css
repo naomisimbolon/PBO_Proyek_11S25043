@@ -140,5 +140,5 @@ vaadin-dialog-overlay::part(overlay) {
 .auth-card { padding: 32px; border-radius: 28px; box-shadow: 0 30px 60px -24px rgba(13, 148, 136, 0.4); }
 .brand-mark { font-weight: 800; font-size: 0.95rem; color: #047857; }
 
-@keyframes hb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes hb-rise { from { transform: translateY(10px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
