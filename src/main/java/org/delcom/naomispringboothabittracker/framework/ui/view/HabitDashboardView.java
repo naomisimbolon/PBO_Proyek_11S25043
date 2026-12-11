@@ -1,5 +1,6 @@
 package org.delcom.naomispringboothabittracker.framework.ui.view;
 
+import org.delcom.naomispringboothabittracker.framework.ui.Landmarks;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -57,6 +58,7 @@ public class HabitDashboardView extends VerticalLayout implements BeforeEnterObs
         this.aiUseCase = aiUseCase;
 
         setMaxWidth("1080px");
+        Landmarks.main(this);
         setMargin(true);
         setSpacing(true);
 

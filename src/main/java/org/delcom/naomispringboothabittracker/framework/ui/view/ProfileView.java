@@ -1,5 +1,6 @@
 package org.delcom.naomispringboothabittracker.framework.ui.view;
 
+import org.delcom.naomispringboothabittracker.framework.ui.Landmarks;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H2;
@@ -42,6 +43,7 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         addClassName("panel");
         roleLabel.addClassNames("chip", "chip-cat");
         setMaxWidth("680px");
+        Landmarks.main(this);
         setMargin(true);
         setSpacing(true);
 

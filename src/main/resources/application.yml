@@ -1,4 +1,7 @@
 server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml
   port: ${PORT:${APP_PORT:8090}}
 
 spring:

@@ -2,13 +2,14 @@ package org.delcom.naomispringboothabittracker.framework.ui.view;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
+import org.delcom.naomispringboothabittracker.framework.ui.Landmarks;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import org.delcom.naomispringboothabittracker.domain.model.AuthSession;
@@ -21,6 +22,7 @@ public class RegisterView extends VerticalLayout {
 
     public RegisterView(AuthUseCase authUseCase, SessionManager sessionManager) {
         setSizeFull();
+        Landmarks.main(this);
         addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
@@ -31,7 +33,7 @@ public class RegisterView extends VerticalLayout {
         card.setPadding(true);
         card.setSpacing(true);
 
-        H2 heading = new H2("Buat Akun Baru");
+        H1 heading = new H1("Buat Akun Baru");
         heading.getStyle().set("margin", "0");
         heading.addClassName("page-title");
         Paragraph desc = new Paragraph("Daftarkan username dan kata sandi pribadi Anda.");
