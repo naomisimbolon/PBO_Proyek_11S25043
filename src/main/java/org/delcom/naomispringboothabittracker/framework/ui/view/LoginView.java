@@ -54,11 +54,6 @@ public class LoginView extends VerticalLayout {
         });
         loginBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         loginBtn.setWidthFull();
-        loginBtn.setId("login-submit");
-
-        // Alat uji mengisi form lewat ID ini, jadi ID dipasang pada <input> aslinya
-        setInputId(usernameField, "login-username");
-        setInputId(passwordField, "login-password");
 
         RouterLink registerLink = new RouterLink("Belum punya akun? Daftar di sini", RegisterView.class);
 
@@ -66,16 +61,5 @@ public class LoginView extends VerticalLayout {
         brandMark.addClassName("brand-mark");
         card.add(brandMark, heading, desc, usernameField, passwordField, loginBtn, registerLink);
         add(card);
-    }
-
-    private static void setInputId(com.vaadin.flow.component.Component field, String id) {
-        field.getElement().executeJs(
-                "const field = this;"
-                + "customElements.whenDefined(field.localName).then(() => {"
-                + "  const input = field.querySelector('input');"
-                + "  const label = field.querySelector('label');"
-                + "  if (input) input.id = $0;"
-                + "  if (input && label) label.htmlFor = $0;"
-                + "});", id);
     }
 }

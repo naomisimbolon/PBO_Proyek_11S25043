@@ -21,6 +21,20 @@
           });
         });
       }
+      // ID form login yang dipakai alat uji (halaman login hanya punya satu text field)
+      function loginIds() {
+        var card = document.querySelector('.auth-card');
+        if (!card || card.querySelectorAll('vaadin-text-field').length !== 1) return;
+        [['vaadin-text-field', 'login-username'], ['vaadin-password-field', 'login-password']].forEach(function (pair) {
+          var field = card.querySelector(pair[0]);
+          var input = field && field.querySelector('input');
+          var label = field && field.querySelector('label');
+          if (input && input.id !== pair[1]) input.id = pair[1];
+          if (label && label.htmlFor !== pair[1]) label.htmlFor = pair[1];
+        });
+        var button = card.querySelector('vaadin-button');
+        if (button && button.id !== 'login-submit') button.id = 'login-submit';
+      }
       function apply() {
         set('.auth-page', { role: 'main' });
         set('.auth-card .page-title', { role: 'heading', 'aria-level': '1' });
@@ -28,6 +42,7 @@
         set('vaadin-app-layout > [slot^="navbar"]', { role: 'banner' });
         set('vaadin-app-layout > [slot="drawer"]', { role: 'navigation' });
         set('vaadin-connection-indicator', { 'aria-live': 'polite' });
+        loginIds();
       }
       new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
       apply();
