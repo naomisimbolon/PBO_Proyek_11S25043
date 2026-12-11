@@ -42,7 +42,6 @@ public class MainLayout extends AppLayout {
         navbar.setAlignItems(FlexComponent.Alignment.CENTER);
         navbar.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
         navbar.getStyle().set("padding", "0 16px");
-        navbar.getElement().setAttribute("role", "banner");
         addToNavbar(navbar);
 
         VerticalLayout navDrawer = new VerticalLayout();
@@ -55,7 +54,6 @@ public class MainLayout extends AppLayout {
             navDrawer.add(navLink("🛡️ Panel Admin (Users)", AdminUsersView.class));
         }
 
-        navDrawer.getElement().setAttribute("role", "navigation");
         addToDrawer(navDrawer);
     }
 

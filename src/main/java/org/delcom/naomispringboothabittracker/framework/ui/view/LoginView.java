@@ -2,14 +2,13 @@ package org.delcom.naomispringboothabittracker.framework.ui.view;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
-import org.delcom.naomispringboothabittracker.framework.ui.Landmarks;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import org.delcom.naomispringboothabittracker.domain.model.AuthSession;
@@ -22,7 +21,6 @@ public class LoginView extends VerticalLayout {
 
     public LoginView(AuthUseCase authUseCase, SessionManager sessionManager) {
         setSizeFull();
-        Landmarks.main(this);
         addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
@@ -33,7 +31,7 @@ public class LoginView extends VerticalLayout {
         card.setPadding(true);
         card.setSpacing(true);
 
-        H1 heading = new H1("Masuk ke Habit Tracker");
+        H2 heading = new H2("Masuk ke Habit Tracker");
         heading.getStyle().set("margin", "0");
         heading.addClassName("page-title");
         Paragraph desc = new Paragraph("Masuk dengan username dan kata sandi akun Anda.");

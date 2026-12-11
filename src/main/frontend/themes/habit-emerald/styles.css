@@ -143,4 +143,3 @@ vaadin-dialog-overlay::part(overlay) {
 @keyframes hb-rise { from { transform: translateY(10px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-.auth-card h1.page-title { font-size: var(--lumo-font-size-xxl); }

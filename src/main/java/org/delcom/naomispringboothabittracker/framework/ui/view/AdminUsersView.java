@@ -1,6 +1,5 @@
 package org.delcom.naomispringboothabittracker.framework.ui.view;
 
-import org.delcom.naomispringboothabittracker.framework.ui.Landmarks;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.H3;
@@ -43,7 +42,6 @@ public class AdminUsersView extends VerticalLayout implements BeforeEnterObserve
 
         addClassName("panel");
         setMaxWidth("1080px");
-        Landmarks.main(this);
         setMargin(true);
         setSpacing(true);
 

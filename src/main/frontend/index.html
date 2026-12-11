@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naomi Habit Tracker</title>
+  <meta name="description" content="Naomi Habit Tracker: catat kebiasaan harian dan pantau progres serta streak Anda." />
+  <style>
+    body, #outlet { height: 100vh; width: 100%; margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="outlet"></div>
+  <script>
+    // Menambahkan landmark dan heading agar halaman ramah pembaca layar
+    (function () {
+      function set(selector, attrs) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          Object.keys(attrs).forEach(function (name) {
+            if (el.getAttribute(name) !== attrs[name]) el.setAttribute(name, attrs[name]);
+          });
+        });
+      }
+      function apply() {
+        set('.auth-page', { role: 'main' });
+        set('.auth-card .page-title', { role: 'heading', 'aria-level': '1' });
+        set('vaadin-app-layout > :not([slot])', { role: 'main' });
+        set('vaadin-app-layout > [slot^="navbar"]', { role: 'banner' });
+        set('vaadin-app-layout > [slot="drawer"]', { role: 'navigation' });
+        set('vaadin-connection-indicator', { 'aria-live': 'polite' });
+      }
+      new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
+      apply();
+    })();
+  </script>
+</body>
+</html>
